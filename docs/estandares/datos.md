@@ -36,14 +36,17 @@ tests/        pytest
 - Siempre columnas explícitas; prohibido `SELECT *`.
 - Siempre alias con `AS`. Parámetros con `?`, nunca concatenar strings.
 - Partidos sin jugar tienen goles `NULL`: se tratan explícitamente.
-- Consulta: máximo 25 líneas.
+- Consulta: máximo 35 líneas.
+- Preferir CTE (`WITH`) a subconsultas anidadas: un CTE por paso, con nombre en español (`resultados`, `tabla`).
 
 ## Python
 
 - Type hints en funciones nuevas.
 - Docstring de una línea en funciones públicas.
 - `pathlib.Path`, no concatenar rutas con strings.
+- Las funciones de consulta devuelven las filas tal cual salen de SQLite (`list[tuple]`); el formato para mostrar va solo en el bloque `if __name__ == "__main__":`.
 
 ## Tests
 
 - pytest. Comandos: `python -m pytest -m "not e2e"` y `python -m pytest -m e2e`.
+- Si el CSV de ejemplo no cubre un caso (por ejemplo, un empate en puntos), el test arma su propio CSV chico con `tmp_path` de pytest y lo pasa a `cargar`.

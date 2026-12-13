@@ -1,7 +1,7 @@
 # Tabla de posiciones
 
 **Módulo:** datos
-**Estado:** aprobada
+**Estado:** implementada
 
 ## Problema
 Se quiere ver la tabla de posiciones del torneo a partir de `data/partidos.csv`.

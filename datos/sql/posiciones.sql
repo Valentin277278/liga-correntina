@@ -1,4 +1,7 @@
-WITH resultados AS (
+WITH puntos AS (
+    SELECT 3 AS victoria, 1 AS empate
+),
+resultados AS (
     SELECT local AS equipo, goles_local AS gf, goles_visitante AS gc
     FROM partidos
     WHERE goles_local IS NOT NULL
@@ -24,6 +27,8 @@ tabla AS (
     LEFT JOIN resultados AS r ON r.equipo = e.equipo
     GROUP BY e.equipo
 )
-SELECT equipo, pj, pg, pe, pp, gf, gc, gf - gc AS dg, pg * 3 + pe AS pts
-FROM tabla
+SELECT t.equipo AS equipo, t.pj AS pj, t.pg AS pg, t.pe AS pe, t.pp AS pp, t.gf AS gf, t.gc AS gc,
+    t.gf - t.gc AS dg, t.pg * p.victoria + t.pe * p.empate AS pts
+FROM tabla AS t
+CROSS JOIN puntos AS p
 ORDER BY pts DESC, dg DESC, gf DESC, equipo ASC;
